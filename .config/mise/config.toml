@@ -1,0 +1,6 @@
+[tools]
+bun = "latest"
+deno = "latest"
+gradle = "latest"
+java = "temurin-25"
+node = "lts"

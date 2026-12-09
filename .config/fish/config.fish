@@ -32,6 +32,11 @@ if status is-interactive
     abbr la 'ls -a'
     abbr lla 'ls -la'
 
+    # Dotfiles bare Git repository helper
+    function dotfiles --wraps=git --description 'Manage dotfiles bare Git repository'
+        git --git-dir="$HOME/.dotfiles.git" --work-tree="$HOME" $argv
+    end
+
     # For jumping between prompts in foot terminal
     function mark_prompt_start --on-event fish_prompt
         echo -en "\e]133;A\e\\"

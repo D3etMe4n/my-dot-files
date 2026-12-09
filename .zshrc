@@ -12,6 +12,9 @@ source /usr/share/cachyos-zsh-config/cachyos-config.zsh
 eval "$(mise activate zsh)"
 export PATH="$HOME/.local/bin:$PATH"
 
+# Dotfiles bare Git repository helper
+alias dotfiles='git --git-dir="$HOME/.dotfiles.git" --work-tree="$HOME"'
+
 # #THIS MUST BE AT THE END OF THE FILE FOR SDKMAN TO WORK!!!
 # export SDKMAN_DIR="$HOME/.sdkman"
 # [[ -s "$HOME/.sdkman/bin/sdkman-init.sh" ]] && source "$HOME/.sdkman/bin/sdkman-init.sh"
