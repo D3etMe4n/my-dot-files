@@ -1,0 +1,594 @@
+
+ // ============================================================
+ // NIRI CONFIGURATION
+ // Window Manager : Niri
+ // Desktop Shell  : Noctalia v5.5
+ // Monitors       : eDP-1 + HDMI-A-1
+ // ============================================================
+
+// Màn hình laptop
+workspace "l1" {
+    open-on-output "eDP-1"
+}
+workspace "l2" {
+    open-on-output "eDP-1"
+}
+workspace "l3" {
+    open-on-output "eDP-1"
+}
+workspace "l4" {
+    open-on-output "eDP-1"
+}
+// workspace "l5" {
+//     open-on-output "eDP-1"
+// }
+
+// Màn hình ngoài
+workspace "m1" {
+    open-on-output "HDMI-A-1"
+}
+workspace "m2" {
+    open-on-output "HDMI-A-1"
+}
+workspace "m3" {
+    open-on-output "HDMI-A-1"
+}
+workspace "m4" {
+    open-on-output "HDMI-A-1"
+}
+// workspace "m5" {
+//     open-on-output "HDMI-A-1"
+// }
+
+ // ------------------------------------------------------------
+ // 1. INPUT
+ // ------------------------------------------------------------
+
+ input {
+     keyboard {
+         xkb {
+             layout "us"
+         }
+         numlock
+     }
+
+     mouse {
+         accel-profile "flat"
+         // accel-speed 0.0
+     }
+
+     touchpad {
+         tap
+         natural-scroll
+     }
+
+     focus-follows-mouse max-scroll-amount="0%"
+ }
+
+ // ------------------------------------------------------------
+ // 2. LAYOUT
+ // ------------------------------------------------------------
+
+ layout {
+     gaps 10
+     center-focused-column "never"
+
+     preset-column-widths {
+         proportion 0.33333
+         proportion 0.5
+         proportion 0.66667
+     }
+
+     default-column-width {
+         proportion 0.5
+     }
+
+     focus-ring {
+         width 2
+         active-color "#7fc8ff"
+         inactive-color "#505050"
+     }
+
+     border {
+         off
+     }
+ }
+
+ prefer-no-csd
+
+ // ------------------------------------------------------------
+ // 3. DEBUG
+ // ------------------------------------------------------------
+
+ debug {
+     honor-xdg-activation-with-invalid-serial
+ }
+
+ // ------------------------------------------------------------
+ // 4. AUTOSTART
+ // ------------------------------------------------------------
+
+ spawn-at-startup "noctalia"
+ spawn-at-startup "xwayland-satellite"
+ spawn-at-startup "/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1"
+
+ // ------------------------------------------------------------
+ // 5. ENVIRONMENT
+ // ------------------------------------------------------------
+
+ environment {
+     DISPLAY ":0"
+     XDG_CURRENT_DESKTOP "niri"
+     QT_QPA_PLATFORM "wayland"
+     ELECTRON_OZONE_PLATFORM_HINT "auto"
+ }
+
+ // ------------------------------------------------------------
+ // 6. SCREENSHOTS
+ // ------------------------------------------------------------
+
+ screenshot-path "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png"
+
+ // ------------------------------------------------------------
+ // 7. MONITORS
+ // ------------------------------------------------------------
+
+ // Left monitor
+ output "eDP-1" {
+     mode "1920x1080@60.000"
+     scale 1.0
+     position x=0 y=0
+ }
+
+ // Right monitor
+ output "HDMI-A-1" {
+     mode "1920x1080@120.000"
+     scale 1.0
+     position x=1920 y=0
+ }
+
+ // ------------------------------------------------------------
+ // 8. GLOBAL WINDOW RULES
+ // ------------------------------------------------------------
+
+ window-rule {
+     geometry-corner-radius 12
+     clip-to-geometry true
+ }
+
+ // ------------------------------------------------------------
+ // 9. APPLICATION WINDOW RULES
+ // ------------------------------------------------------------
+
+ // Noctalia Settings - floating
+ window-rule {
+     match app-id="dev.noctalia.Noctalia"
+
+     open-floating true
+
+     default-column-width {
+         fixed 1080
+     }
+
+     default-window-height {
+         fixed 920
+     }
+ }
+
+ // Firefox - maximized, not fullscreen
+ // Exclude Picture-in-Picture windows
+ window-rule {
+     match app-id=r#"(^firefox$|^org\.mozilla\.firefox$)"#
+     exclude title="^Picture-in-Picture$"
+
+     open-maximized true
+     open-fullscreen false
+ }
+
+ // Firefox Picture-in-Picture - floating
+ window-rule {
+     match app-id=r#"(^firefox$|^org\.mozilla\.firefox$)"# title="^Picture-in-Picture$"
+
+     open-floating true
+ }
+
+ // Antigravity - maximized, not fullscreen
+ // Verify actual app-id with: niri msg pick-window
+ window-rule {
+     match app-id="(?i)antigravity"
+
+     open-maximized true
+     open-fullscreen false
+ }
+
+ window-rule {
+     match app-id="(?i)zed"
+
+     open-maximized true
+     open-fullscreen false
+ }
+
+ // ------------------------------------------------------------
+ // 10. NOCTALIA LAYER RULES
+ // ------------------------------------------------------------
+
+ layer-rule {
+     match namespace="^noctalia-backdrop"
+     place-within-backdrop true
+ }
+
+ // ------------------------------------------------------------
+ // 11. KEYBINDINGS
+ // ------------------------------------------------------------
+
+ binds {
+
+     // ========================================================
+     // APPLICATIONS
+     // ========================================================
+
+     // Terminal
+     Mod+Return {
+         spawn "foot";
+     }
+
+     // Noctalia Launcher
+     Mod+Shift+Return {
+         spawn "noctalia" "msg" "panel-toggle" "launcher";
+     }
+
+     // Clipboard Manager (Super + V)
+     Mod+V {
+         spawn "noctalia" "msg" "panel-toggle" "clipboard";
+     }
+     
+     // File manager
+     Mod+E {
+    spawn "luciole";
+     }
+
+     // Browser
+     Mod+B {
+         spawn "xdg-open" "https://";
+     }
+
+     // Close focused window
+     Mod+Q {
+         close-window;
+     }
+
+     // ========================================================
+     // NOCTALIA
+     // ========================================================
+
+     // Lock screen
+     Mod+Escape {
+         spawn "noctalia" "msg" "session" "lock";
+     }
+
+     // Control Center
+     Mod+S {
+         spawn "noctalia" "msg" "panel-toggle" "control-center";
+     }
+
+     // Session / Power menu
+     Mod+Shift+P {
+         spawn "noctalia" "msg" "panel-toggle" "session";
+     }
+
+     // Noctalia Settings
+     Mod+Comma {
+         spawn "noctalia" "msg" "settings-toggle";
+     }
+
+     // Window switcher
+     Alt+Tab {
+         spawn "noctalia" "msg" "window-switcher" "hold";
+     }
+
+     Alt+Shift+Tab {
+         spawn "noctalia" "msg" "window-switcher" "hold" "reverse";
+     }
+
+     // ========================================================
+     // NIRI OVERVIEW
+     // ========================================================
+
+     Mod+O repeat=false {
+         toggle-overview;
+     }
+
+     // ========================================================
+     // WINDOW FOCUS - ARROW KEYS
+     // ========================================================
+
+     Mod+Left {
+         focus-column-left;
+     }
+
+     Mod+Right {
+         focus-column-right;
+     }
+
+     Mod+Up {
+         focus-window-up;
+     }
+
+     Mod+Down {
+         focus-window-down;
+     }
+
+     // ========================================================
+     // WINDOW FOCUS - VIM KEYS
+     // ========================================================
+
+     Mod+H {
+         focus-column-left;
+     }
+
+     Mod+L {
+         focus-column-right;
+     }
+
+     Mod+K {
+         focus-window-up;
+     }
+
+     Mod+J {
+         focus-window-down;
+     }
+
+     // ========================================================
+     // MOVE COLUMNS / WINDOWS
+     // ========================================================
+
+     Mod+Shift+Left {
+         move-column-left;
+     }
+
+     Mod+Shift+Right {
+         move-column-right;
+     }
+
+     Mod+Shift+Up {
+         move-window-up;
+     }
+
+     Mod+Shift+Down {
+         move-window-down;
+     }
+
+     // ========================================================
+     // WORKSPACE FOCUS (1-5)
+     // ========================================================
+
+     Mod+1 {
+         focus-workspace 1;
+     }
+
+     Mod+2 {
+         focus-workspace 2;
+     }
+
+     Mod+3 {
+         focus-workspace 3;
+     }
+
+     Mod+4 {
+         focus-workspace 4;
+     }
+
+     Mod+5 {
+         focus-workspace 5;
+     }
+
+     // ========================================================
+     // MOVE COLUMN TO WORKSPACE
+     // Super + Shift + Number
+     // ========================================================
+
+     Mod+Shift+1 {
+         move-column-to-workspace 1;
+     }
+
+     Mod+Shift+2 {
+         move-column-to-workspace 2;
+     }
+
+     Mod+Shift+3 {
+         move-column-to-workspace 3;
+     }
+
+     Mod+Shift+4 {
+         move-column-to-workspace 4;
+     }
+
+     Mod+Shift+5 {
+         move-column-to-workspace 5;
+     }
+
+     // ========================================================
+     // MOVE SINGLE WINDOW TO WORKSPACE
+     // Super + Ctrl + Number
+     // ========================================================
+
+     Mod+Ctrl+1 {
+         move-window-to-workspace 1;
+     }
+
+     Mod+Ctrl+2 {
+         move-window-to-workspace 2;
+     }
+
+     Mod+Ctrl+3 {
+         move-window-to-workspace 3;
+     }
+
+     Mod+Ctrl+4 {
+         move-window-to-workspace 4;
+     }
+
+     Mod+Ctrl+5 {
+         move-window-to-workspace 5;
+     }
+
+     // ========================================================
+     // WORKSPACE NAVIGATION
+     // ========================================================
+
+     Mod+Page_Up {
+         focus-workspace-up;
+     }
+
+     Mod+Page_Down {
+         focus-workspace-down;
+     }
+
+     // Move focused window to adjacent workspace
+     Mod+Ctrl+Page_Up {
+         move-window-to-workspace-up;
+     }
+
+     Mod+Ctrl+Page_Down {
+         move-window-to-workspace-down;
+     }
+
+     // ========================================================
+     // MULTI-MONITOR FOCUS
+     // Super + Alt + Left / Right
+     // ========================================================
+
+     Mod+Alt+Left {
+         focus-monitor-left;
+     }
+
+     Mod+Alt+Right {
+         focus-monitor-right;
+     }
+
+     // ========================================================
+     // MOVE SINGLE WINDOW TO ANOTHER MONITOR
+     // Super + Ctrl + Shift + Left / Right
+     // ========================================================
+
+     Mod+Ctrl+Shift+Left {
+         move-window-to-monitor-left;
+     }
+
+     Mod+Ctrl+Shift+Right {
+         move-window-to-monitor-right;
+     }
+
+     // ========================================================
+     // MOVE ENTIRE COLUMN TO ANOTHER MONITOR
+     // Super + Alt + Shift + Left / Right
+     // ========================================================
+
+     Mod+Alt+Shift+Left {
+         move-column-to-monitor-left;
+     }
+
+     Mod+Alt+Shift+Right {
+         move-column-to-monitor-right;
+     }
+
+     // ========================================================
+     // WINDOW SIZE AND MODE
+     // ========================================================
+
+     // Cycle preset column widths
+     Mod+R {
+         switch-preset-column-width;
+     }
+
+     // Maximize column (bar remains visible)
+     Mod+F {
+         maximize-column;
+     }
+
+     // Fullscreen window
+     Mod+Shift+F {
+         fullscreen-window;
+     }
+
+     // Toggle floating (Super + Space)
+     Mod+Space {
+         toggle-window-floating;
+     }
+
+     // ========================================================
+     // MANUAL WINDOW RESIZING
+     // ========================================================
+
+     Mod+Minus {
+         set-column-width "-10%";
+     }
+
+     Mod+Equal {
+         set-column-width "+10%";
+     }
+
+     Mod+Shift+Minus {
+         set-window-height "-10%";
+     }
+
+     Mod+Shift+Equal {
+         set-window-height "+10%";
+     }
+
+     // ========================================================
+     // SCREENSHOTS
+     // ========================================================
+
+     Mod+Shift+S  {
+         screenshot;
+     }
+
+     Shift+Print {
+         screenshot-screen;
+     }
+
+     Alt+Print {
+         screenshot-window;
+     }
+
+     // ========================================================
+     // AUDIO - NOCTALIA OSD
+     // ========================================================
+
+     XF86AudioRaiseVolume allow-when-locked=true {
+         spawn "noctalia" "msg" "volume-up";
+     }
+
+     XF86AudioLowerVolume allow-when-locked=true {
+         spawn "noctalia" "msg" "volume-down";
+     }
+
+     XF86AudioMute allow-when-locked=true {
+         spawn "noctalia" "msg" "volume-mute";
+     }
+
+     // ========================================================
+     // BRIGHTNESS - NOCTALIA OSD
+     // ========================================================
+
+     XF86MonBrightnessUp allow-when-locked=true {
+         spawn "noctalia" "msg" "brightness-up";
+     }
+
+     XF86MonBrightnessDown allow-when-locked=true {
+         spawn "noctalia" "msg" "brightness-down";
+     }
+
+     // ========================================================
+     // SESSION
+     // ========================================================
+
+     // Exit Niri
+     Mod+Shift+E {
+         quit;
+     }
+ }
+
+
+

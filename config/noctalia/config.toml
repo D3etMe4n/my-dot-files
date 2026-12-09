@@ -1,0 +1,292 @@
+# Noctalia v5.5 + Niri - One floating, seamless top bar
+# Install: ~/.config/noctalia/config.toml
+# NOTE: GUI overrides in ~/.local/state/noctalia/settings.toml take priority.
+
+[theme]
+mode = "dark"
+
+[shell]
+font_family = "sans-serif"
+corner_radius_scale = 1.0
+time_format = "{:%H:%M}"
+niri_overview_type_to_launch_enabled = false
+
+[shell.animation]
+enabled = true
+speed = 1.0
+
+[shell.panel]
+# Soft translucent panels complement the bar.
+transparency_mode = "soft"
+borders = true
+shadow = true
+floating_offset = 8
+
+# App launcher stays small and centered.
+launcher_placement = "floating"
+launcher_position = "center"
+
+# Control Center is physically attached BELOW the RIGHT of the top bar.
+control_center_placement = "attached"
+control_center_position = "auto"
+open_near_click_control_center = true
+
+# The wallpaper picker opens beside its widget.
+wallpaper_placement = "attached"
+open_near_click_wallpaper = true
+
+# Power menu is attached to its bar button.
+session_placement = "attached"
+open_near_click_session = true
+
+[shell.launcher]
+layout = "simple"
+categories = false
+show_icons = true
+show_app_origin_indicator = false
+compact = true
+app_grid = false
+track_usage = true
+sort_by_usage = true
+
+[control_center]
+sidebar = "compact"
+sidebar_section = "compact"
+width = 670
+show_shortcut_labels = false
+show_session_button = true
+show_avatar_border = false
+hidden_tabs = ["screen-time"]
+
+[control_center.media]
+show_visualizer = true
+
+# Six useful, compact Home shortcuts.
+[[control_center.shortcuts]]
+type = "wifi"
+
+[[control_center.shortcuts]]
+type = "bluetooth"
+
+[[control_center.shortcuts]]
+type = "audio"
+
+[[control_center.shortcuts]]
+type = "caffeine"
+
+[[control_center.shortcuts]]
+type = "wallpaper"
+
+[[control_center.shortcuts]]
+type = "session"
+
+[system.monitor]
+enabled = true
+memory_poll_seconds = 2.0
+network_poll_seconds = 2.0
+cpu_poll_seconds = 2.0
+
+[dock]
+enabled = false
+
+[bar]
+order = ["default"]
+
+[bar.default]
+enabled = true
+position = "top"
+layer = "top"
+reserve_space = true
+auto_hide = false
+thickness = 38
+
+# Change these three values to taste.
+background_opacity = 0.76   # 0 = invisible, 1 = opaque
+margin_ends = 8             # left + right distance to screen edge (px)
+margin_edge = 8             # distance above bar (px)
+
+radius = 14
+concave_edge_corners = false
+border = "outline_variant"
+border_width = 1.0
+shadow = true
+compositor_blur = true
+contact_shadow = false
+panel_overlap = 1
+padding = 11
+widget_spacing = 7
+font_weight = 500
+capsule = false              # no separate widget backgrounds; single seamless bar
+hover_highlight = true
+show_tooltip = true
+
+# LEFT
+start = ["launcher", "wallpaper", "umbriel-companion", "group:metrics", "network"]
+
+# CENTER
+center = ["clock-time", "workspaces"]
+
+# RIGHT
+end = ["audio-vis", "media", "tray", "pomodoro-heatmap" ,"volume", "brightness", "battery", "control-center", "session"]
+
+# One small metrics pill inside the single continuous bar.
+[[bar.default.capsule_group]]
+id = "metrics"
+enabled = true
+members = ["cpu", "cpu-temp", "ram", "net_down", "net_up"]
+fill = "surface_container"
+opacity = 0.32
+radius = 9.0
+padding = 5.0
+widget_spacing = 10
+
+
+
+[widget.launcher]
+custom_image = "/usr/share/icons/cachyos.svg"
+
+[widget.ram]
+type = "sysmon"
+stat = "ram_pct"
+visualization = "none"
+show_value = true
+show_glyph = true
+
+[widget.cpu-temp]
+type = "sysmon"
+stat = "cpu_temp"
+visualization = "none"
+show_glyph = true
+show_value = true
+
+[widget.net_down]
+type = "sysmon"
+stat = "net_rx"
+interface = ""               # auto: total traffic, not hardcoded wlan0
+visualization = "none"
+network_speed_unit = "auto"
+network_speed_compact = true
+network_speed_decimal_places = 1
+show_value = true
+
+[widget.net_up]
+type = "sysmon"
+stat = "net_tx"
+interface = ""
+visualization = "none"
+network_speed_unit = "auto"
+network_speed_compact = true
+network_speed_decimal_places = 1
+show_value = true
+
+[widget.network]
+show_label = true
+
+[widget.tray]
+# Tray shows StatusNotifier items (background apps), not every system process.
+icon_type = "symbolic"
+drawer = false
+drawer_columns = 4
+hide_passive = true
+colorize_icons = true
+
+[widget.umbriel-companion]
+type = "noctalia/umbriel-companion:bar"
+
+[widget.pomodoro-heatmap]
+type = "adam-gassem/pomodoro-heatmap:widget"
+
+[widget.audio-vis]
+type = "audio_visualizer"
+enabled = true
+width = 100
+bands = 30
+mirrored = false
+centered = true
+show_wave = false
+show_when_idle = true
+color_1 = "primary"
+color_2 = "secondary"
+
+[widget.media]
+# MPRIS: Firefox/Chromium browser media and music players where supported.
+hide_when_no_media = true
+hide_when_idle = false
+hide_artist = true
+peek = false
+art_size = 19
+min_length = 70
+max_length = 255
+title_scroll = "on_hover"
+
+[widget.wallpaper]
+type = "wallpaper"
+
+[widget.clock]
+format = "{:%H:%M}"
+tooltip_format = "{:%A, %d/%m/%Y}"
+
+[widget.clock-time]
+type = "clock"
+format = "{:%H:%M}"
+
+[widget.clock-date]
+type = "clock"
+format = "{:%A %d %B}"
+
+[widget.workspaces]
+style = "focus_hint"
+anchor = true
+show_labels = true
+label_source = "id"
+active_pill_size = 2.2
+inactive_pill_size = 1.0
+pill_scale = 0.9
+capsule_radius = 9.0
+# show_icons = true
+# separator= "|"
+
+[widget.volume]
+device = "output"
+show_label = true
+peek = false
+
+[widget.brightness]
+type = "brightness"
+enabled = true
+show_glyph = true
+show_label = true
+peek = false
+peek_delay_ms = 150
+show_when_unavailable = false
+
+[widget.battery]
+device = "auto"
+display_mode = "glyph"
+show_label = true
+label_content = "percent"
+
+[widget.control-center]
+glyph = "adjustments-horizontal"
+
+[widget.session]
+type = "session"
+
+# Wallpaper picker uses ~/Pictures by default. If you have a separate folder,
+# uncomment and customize the following lines (no need to use ~/. literal here):
+# Managed by ~/.local/state/noctalia/settings.toml (rendered by install.sh):
+# [wallpaper]
+# directory = "~/Pictures/Wallpapers"
+
+[idle]
+behavior_order = [ "lock", "screen-off"]
+
+    [idle.behavior.lock]
+    action = "lock"
+    enabled = true
+    timeout = 300.0
+
+    [idle.behavior.screen-off]
+    action = "screen_off"
+    enabled = true
+    timeout = 600.0

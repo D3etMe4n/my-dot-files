@@ -1,0 +1,278 @@
+# ============================================================
+# UMBRIEL CONFIGURATION (Converted from Niri)
+# Window Manager : Umbriel v1.0.0 (Master Layout)
+# Desktop Shell  : Noctalia
+# Monitors       : eDP-1 + HDMI-A-1
+# ============================================================
+
+# ------------------------------------------------------------
+# 1. GENERAL & AUTOSTART
+# ------------------------------------------------------------
+
+[general]
+mod_key = "Super"
+xwayland = true
+# Không cần xwayland-satellite vì Umbriel tích hợp sẵn wlroots XWayland
+autostart = [
+    "noctalia",
+    "/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1",
+]
+
+# ------------------------------------------------------------
+# 2. ENVIRONMENT
+# ------------------------------------------------------------
+
+[environment]
+# Không đặt DISPLAY=":0" hay XDG_CURRENT_DESKTOP="niri" vì Umbriel tự quản lý
+QT_QPA_PLATFORM = "wayland"
+ELECTRON_OZONE_PLATFORM_HINT = "auto"
+
+# ------------------------------------------------------------
+# 3. MONITORS & WORKSPACES
+# ------------------------------------------------------------
+
+# Màn hình laptop (trái)
+[output."eDP-1"]
+mode = "1920x1080@60.000"
+scale = 1.0
+position = [0, 0]
+# workspaces = ["l1", "l2", "l3", "l4"]
+workspaces = "global"
+
+# Màn hình ngoài (phải)
+[output."HDMI-A-1"]
+mode = "1920x1080@120.000"
+scale = 1.0
+position = [1920, 0]
+# workspaces = ["m1", "m2", "m3", "m4"]
+workspaces = "global"
+
+# ------------------------------------------------------------
+# 4. INPUT & FOCUS
+# ------------------------------------------------------------
+
+[input.keyboard]
+layout = "us"
+numlock_toggle = true
+
+[input.mouse]
+accel_profile = "flat"
+# sensitivity = 0.0
+
+[input.touchpad]
+tap = true
+natural_scroll = true
+
+[input.focus]
+follows_mouse = "sloppy"
+follows_mouse_max_scroll = 0.0
+
+# ------------------------------------------------------------
+# 5. LAYOUT (MASTER)
+# ------------------------------------------------------------
+
+[layout]
+mode = "master"
+gap = 10
+extent_presets = [0.33333, 0.5, 0.66667]
+
+[layout.master]
+position = "left"              # "left", "right", hoặc "center"
+default_width_fraction = 0.5   # Tỉ lệ vùng Master (mặc định của Umbriel là 0.55)
+new_on_top = true              # Cửa sổ mới vào đầu danh sách Stack
+new_becomes_master = false     # Đổi thành true nếu muốn cửa sổ mới mở chiếm luôn vị trí Master
+
+# Giữ lại cấu hình Scrolling phòng khi bạn chuyển nóng sang Scrolling
+[layout.scrolling]
+default_extent_fraction = 0.5
+center_focused = "never"
+
+# ------------------------------------------------------------
+# 6. APPEARANCE & BORDERS
+# ------------------------------------------------------------
+
+[appearance]
+prefer_no_csd = true
+border_width = 2
+outer_border_width = 0
+corner_radius = 12
+
+[colors.border]
+focused = "#7FC8FFFF"
+unfocused = "#505050FF"
+
+# ------------------------------------------------------------
+# 7. WINDOW RULES
+# ------------------------------------------------------------
+
+# Noctalia Settings - floating (tương đương ~1080x920 trên màn 1920x1080)
+[[window_rule]]
+match.app_id = "^dev\\.noctalia\\.Noctalia$"
+default_floating = true
+default_floating_size = { width = 0.56, height = 0.85 }
+
+# Firefox - phóng to, không fullscreen
+# [[window_rule]]
+# match.app_id = ["^firefox$", "^org\\.mozilla\\.firefox$"]
+# default_maximize = true
+# default_fullscreen = false
+
+# Firefox Picture-in-Picture - đặt SAU rule trên để ghi đè sang floating
+[[window_rule]]
+match.app_id = ["^firefox$", "^org\\.mozilla\\.firefox$"]
+match.title = "^Picture-in-Picture$"
+default_floating = true
+default_maximize = false
+
+# Antigravity & Zed - phóng to, không fullscreen
+# Kiểm tra chính xác app_id bằng: umbriel windows --json | jq
+# [[window_rule]]
+# match.app_id = ["[Aa]ntigravity", "[Zz]ed"]
+# default_maximize = true
+# default_fullscreen = false
+
+# Tự động nạp file cấu hình do Noctalia sinh ra (nếu có)
+[include.optional]
+files = ["~/.config/umbriel/noctalia.toml"]
+
+# ------------------------------------------------------------
+# 8. KEYBINDINGS
+# ------------------------------------------------------------
+
+[keybinds]
+
+# === APPLICATIONS ===
+"Mod+Return" = { action = "spawn foot", repeat = false }
+"Mod+Shift+Return" = { action = "spawn noctalia msg panel-toggle launcher", repeat = false }
+"Mod+V" = { action = "spawn noctalia msg panel-toggle clipboard", repeat = false }
+"Mod+E" = { action = "spawn luciole", repeat = false }
+"Mod+B" = { action = "spawn firefox", repeat = false }
+"Mod+Q" = "window-close"
+
+# === NOCTALIA ===
+"Mod+Escape" = { action = "spawn noctalia msg session lock", repeat = false }
+"Mod+S" = { action = "spawn noctalia msg panel-toggle control-center", repeat = false }
+"Mod+Shift+P" = { action = "spawn noctalia msg panel-toggle session", repeat = false }
+"Mod+Comma" = { action = "spawn noctalia msg settings-toggle", repeat = false }
+"Alt+Tab" = { action = "spawn noctalia msg window-switcher hold", repeat = false }
+"Alt+Shift+Tab" = { action = "spawn noctalia msg window-switcher hold reverse", repeat = false }
+
+# === OVERVIEW ===
+"Mod+O" = { action = "overview-toggle", repeat = false }
+
+# === WINDOW FOCUS (ARROWS & VIM) ===
+"Mod+Left" = "window-focus-left"
+"Mod+Right" = "window-focus-right"
+"Mod+Up" = "window-focus-up"
+"Mod+Down" = "window-focus-down"
+
+"Mod+H" = "window-focus-left"
+"Mod+L" = "window-focus-right"
+"Mod+K" = "window-focus-up"
+"Mod+J" = "window-focus-down"
+
+# === MOVE WINDOWS ===
+"Mod+Shift+Left" = "window-move-left"
+"Mod+Shift+Right" = "window-move-right"
+"Mod+Shift+Up" = "window-move-up"
+"Mod+Shift+Down" = "window-move-down"
+
+# === MASTER LAYOUT CONTROLS (Bổ sung tiện ích cho chế độ Master) ===
+"Mod+BracketRight" = "layout-master-count-increase" # Tăng số cửa sổ trong vùng Master
+"Mod+BracketLeft" = "layout-master-count-decrease"  # Giảm số cửa sổ trong vùng Master
+# "Mod+M" = "workspace-set-layout toggle master scrolling" # Bỏ comment nếu muốn đổi nhanh Master <-> Scrolling
+
+# === WORKSPACE FOCUS (1-5 theo thứ tự trên màn hình đang focus) ===
+# "Mod+1" = "workspace-switch --index 1"
+# "Mod+2" = "workspace-switch --index 2"
+# "Mod+3" = "workspace-switch --index 3"
+# "Mod+4" = "workspace-switch --index 4"
+# "Mod+5" = "workspace-switch --index 5"
+# "Mod+6" = "workspace-switch --index 6"
+#
+# # === MOVE WINDOW TO WORKSPACE (Đi theo cửa sổ) ===
+# "Mod+Shift+1" = "window-move-to-workspace --index 1"
+# "Mod+Shift+2" = "window-move-to-workspace --index 2"
+# "Mod+Shift+3" = "window-move-to-workspace --index 3"
+# "Mod+Shift+4" = "window-move-to-workspace --index 4"
+# "Mod+Shift+5" = "window-move-to-workspace --index 5"
+# "Mod+Shift+6" = "window-move-to-workspace --index 6"
+#
+# # === MOVE WINDOW TO WORKSPACE SILENT (Đẩy sang nhưng giữ nguyên workspace hiện tại) ===
+# "Mod+Ctrl+1" = "window-move-to-workspace-silent --index 1"
+# "Mod+Ctrl+2" = "window-move-to-workspace-silent --index 2"
+# "Mod+Ctrl+3" = "window-move-to-workspace-silent --index 3"
+# "Mod+Ctrl+4" = "window-move-to-workspace-silent --index 4"
+# "Mod+Ctrl+5" = "window-move-to-workspace-silent --index 5"
+# "Mod+Ctrl+6" = "window-move-to-workspace-silent --index 6"
+
+# Chuyển tới workspace (tự tạo nếu chưa có)
+"Mod+1" = "workspace-switch 1 --create"
+"Mod+2" = "workspace-switch 2 --create"
+"Mod+3" = "workspace-switch 3 --create"
+"Mod+4" = "workspace-switch 4 --create"
+"Mod+5" = "workspace-switch 5 --create"
+"Mod+6" = "workspace-switch 6 --create"
+"Mod+7" = "workspace-switch 7 --create"
+"Mod+8" = "workspace-switch 8 --create"
+"Mod+9" = "workspace-switch 9 --create"
+
+# Di chuyển cửa sổ sang workspace và đi theo
+"Mod+Shift+1" = "window-move-to-workspace 1 --create"
+"Mod+Shift+2" = "window-move-to-workspace 2 --create"
+"Mod+Shift+3" = "window-move-to-workspace 3 --create"
+"Mod+Shift+4" = "window-move-to-workspace 4 --create"
+"Mod+Shift+5" = "window-move-to-workspace 5 --create"
+"Mod+Shift+6" = "window-move-to-workspace 6 --create"
+"Mod+Shift+7" = "window-move-to-workspace 7 --create"
+"Mod+Shift+8" = "window-move-to-workspace 8 --create"
+"Mod+Shift+9" = "window-move-to-workspace 9 --create"
+
+# Đẩy cửa sổ sang workspace trong im lặng (không chuyển màn hình theo)
+"Mod+Ctrl+1" = "window-move-to-workspace-silent 1 --create"
+"Mod+Ctrl+2" = "window-move-to-workspace-silent 2 --create"
+"Mod+Ctrl+3" = "window-move-to-workspace-silent 3 --create"
+"Mod+Ctrl+4" = "window-move-to-workspace-silent 4 --create"
+"Mod+Ctrl+5" = "window-move-to-workspace-silent 5 --create"
+
+# === WORKSPACE NAVIGATION ===
+"Mod+Page_Up" = "workspace-previous"
+"Mod+Page_Down" = "workspace-next"
+"Mod+Ctrl+Page_Up" = "window-move-to-workspace-previous"
+"Mod+Ctrl+Page_Down" = "window-move-to-workspace-next"
+
+# === MULTI-MONITOR FOCUS & MOVE ===
+"Mod+Alt+Left" = "output-focus-left"
+"Mod+Alt+Right" = "output-focus-right"
+
+"Mod+Ctrl+Shift+Left" = "window-move-to-output-left"
+"Mod+Ctrl+Shift+Right" = "window-move-to-output-right"
+"Mod+Alt+Shift+Left" = "window-move-to-output-left"
+"Mod+Alt+Shift+Right" = "window-move-to-output-right"
+
+# === WINDOW SIZE & MODE ===
+"Mod+R" = "window-cycle-primary-extent"
+"Mod+F" = "window-toggle-maximize"
+"Mod+Shift+F" = "window-toggle-fullscreen"
+"Mod+Space" = "window-toggle-floating"
+
+# === MANUAL RESIZING (+/- 10%) ===
+"Mod+Minus" = "window-modify-primary-extent -0.1"
+"Mod+Equal" = "window-modify-primary-extent +0.1"
+"Mod+Shift+Minus" = "window-modify-secondary-extent -0.1"
+"Mod+Shift+Equal" = "window-modify-secondary-extent +0.1"
+
+# === SCREENSHOTS (Dùng IPC chụp ảnh gốc của Noctalia) ===
+"Mod+Shift+S" = { action = "spawn noctalia msg screenshot-region", repeat = false }
+"Shift+Print" = { action = "spawn noctalia msg screenshot-fullscreen", repeat = false }
+"Alt+Print" = { action = "spawn noctalia msg screenshot-window", repeat = false }
+
+# === AUDIO & BRIGHTNESS (Cho phép dùng ngay cả khi khóa màn hình) ===
+"XF86AudioRaiseVolume" = { action = "spawn noctalia msg volume-up", allow_when_locked = true }
+"XF86AudioLowerVolume" = { action = "spawn noctalia msg volume-down", allow_when_locked = true }
+"XF86AudioMute" = { action = "spawn noctalia msg volume-mute", allow_when_locked = true }
+"XF86MonBrightnessUp" = { action = "spawn noctalia msg brightness-up", allow_when_locked = true }
+"XF86MonBrightnessDown" = { action = "spawn noctalia msg brightness-down", allow_when_locked = true }
+
+# === SESSION ===
+"Mod+Shift+E" = { action = "session-quit", repeat = false }

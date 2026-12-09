@@ -1,0 +1,9 @@
+config/umbriel/noctalia.toml
+config/niri/noctalia.kdl
+config/fish/fish_variables
+config/foot/themes/noctalia
+config/btop/themes/noctalia.theme
+config/luciole/colors.toml
+*.bak
+*.tmp.*
+.DS_Store
