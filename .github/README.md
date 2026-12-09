@@ -63,7 +63,7 @@ Configured by `~/.dotfiles/scripts/setup-fcitx5-lotus.sh` following the official
 
 - Installs `fcitx5`, `fcitx5-configtool`, `fcitx5-gtk`, `fcitx5-qt`, `acl`, and `fcitx5-lotus-bin`.
 - Loads `uinput` and persists `/etc/modules-load.d/uinput.conf`, runs `systemd-sysusers`, reloads udev rules, and enables `fcitx5-lotus-server@$USER.service`.
-- Writes Wayland/XWayland env vars to `~/.config/environment.d/fcitx5.conf`.
+- Writes Wayland-native IME env vars (`XMODIFIERS=@im=fcitx`, `QT_IM_MODULES=wayland;fcitx;ibus`, `SDL_IM_MODULE=fcitx`, `GLFW_IM_MODULE=ibus`) to `~/.config/environment.d/fcitx5.conf` and sets `gtk-im-module=fcitx` in GTK 3/4 `settings.ini` (keeping `GTK_IM_MODULE` and `QT_IM_MODULE` unset globally per the official Fcitx 5 Wayland wiki).
 
 ## Repository Layout
 
@@ -85,7 +85,7 @@ $HOME/
 │   ├── fish/{config.fish,functions/}
 │   ├── fcitx5/{config,profile,conf/}
 │   ├── environment.d/fcitx5.conf
-│   ├── gtk-3.0/ & gtk-4.0/
+│   ├── gtk-3.0/ & gtk-4.0/ (incl. settings.ini)
 │   ├── luciole/settings.toml
 │   ├── mise/config.toml
 │   ├── zed/{settings.json,keymap.json}

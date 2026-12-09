@@ -91,9 +91,8 @@ fi
 env_dir="${XDG_CONFIG_HOME:-$HOME/.config}/environment.d"
 env_file="$env_dir/fcitx5.conf"
 desired_env=$(cat <<'ENV'
-GTK_IM_MODULE=fcitx
-QT_IM_MODULE=fcitx
 XMODIFIERS=@im=fcitx
+QT_IM_MODULES=wayland;fcitx;ibus
 SDL_IM_MODULE=fcitx
 GLFW_IM_MODULE=ibus
 ENV
@@ -106,6 +105,26 @@ if [[ ! -f "$env_file" ]] || [[ "$(cat "$env_file")" != "$desired_env" ]]; then
 else
   log "IME environment variables already up to date in $env_file"
 fi
+
+# Per official Fcitx 5 Wayland wiki: set gtk-im-module=fcitx in settings.ini (not GTK_IM_MODULE env)
+# so native Wayland GTK3/4 apps use text-input-v3 while XWayland GTK apps fall back to fcitx.
+ensure_gtk_im_module() {
+  local ini_file="$1"
+  mkdir -p "$(dirname "$ini_file")"
+  if [[ ! -f "$ini_file" ]]; then
+    printf '[Settings]\ngtk-im-module=fcitx\n' > "$ini_file"
+    log "Created $ini_file with gtk-im-module=fcitx"
+  elif grep -qE '^gtk-im-module=' "$ini_file"; then
+    sed -i 's/^gtk-im-module=.*/gtk-im-module=fcitx/' "$ini_file"
+  elif grep -q '^\[Settings\]' "$ini_file"; then
+    sed -i '/^\[Settings\]/a gtk-im-module=fcitx' "$ini_file"
+  else
+    printf '\n[Settings]\ngtk-im-module=fcitx\n' >> "$ini_file"
+  fi
+}
+
+ensure_gtk_im_module "${XDG_CONFIG_HOME:-$HOME/.config}/gtk-3.0/settings.ini"
+ensure_gtk_im_module "${XDG_CONFIG_HOME:-$HOME/.config}/gtk-4.0/settings.ini"
 
 log "fcitx5-lotus setup complete!"
 log "Next: Log out and back in (or reboot), then verify 'Lotus' is listed in fcitx5-configtool."
